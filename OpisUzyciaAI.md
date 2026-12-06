@@ -1,1 +1,25 @@
+Wygenerowano pliki:
+- about.py
+- agent_states.py
+- agent_trace.py
+- chat.py
+- start.py
+
+W pliku users.py wygenerowano sprawdzanie usunięcie i modyfikowanie roli ostatniego admina, wykorzystanie funkcji next() oraz wyświetlenie tabelki z uzytkownikami.
+
+W pliku app.py z pomocą AI zaimplementowano:
+- Sprawdzanie czy autoryzacja do narzędzi GitHub i Notion przebiegła poprawnie.
+- Ikony w opisie stron.
+- Tworzenie i aktualizowanie pola "last_login"
+- Usuwanie konwersacji
+- Wyświetlanie poprzednich konwersacji
+- Załadowanie dostępnych repozytoriów
+
+W pliku config.py wygenerowano i poprawiono treści promtów i przykłady rozmów
+
+W pliku github_oauth.py wygenerowano funkcję list_repositories i list_files.
+
+W plikach github_oauth.py i notion_oauth.py za pomocą AI wykorzystano funkcję urlencode i określono parametry w params. Ponadto w funkcjach exchange_code_for_token i exchange_notion_code zaimplementowano z AI zgłaszanie wyjątków.
+
+W pliku schemas.py AI weryfikowało poprawność językową opisów pól w obiektach Pydantic.
 
