@@ -1,50 +1,32 @@
-AI Wygenerowano pliki:
-- about.py
-- agent_states.py
-- agent_trace.py
-- chat.py
-- start.py
+Najważniejszą częścią pracy inżynierskiej jest system wieloagentowy oraz bezpieczeństwo. Aplikacja webowa służy przede wszystkim do ułatwienia użytkownikom korzystania z systemu wieloagentowego. Z tego względu zdecydowano się wykorzystać GenAI do aspektów pracy związanych z implementacją aplikacji webowej. W szczególności do: generowania lub modyfikowania fragmentów kodu dotyczących interfejsu graficznego aplikacji webowej, mechanizmu jej komunikacji z systemem wieloagentowym, zapisu i odczytu informacji z bazy danych, operacjach na ciągach znaków w Python i konfiguracji serwera webhook. 
 
-W pliku users.py za pomocą AI wygenerowano sprawdzanie usunięcie i modyfikowanie roli ostatniego admina, wykorzystanie funkcji next() oraz wyświetlenie tabelki z uzytkownikami.
+Z narzędzi GenAI korzystano na dwa sposoby: wygenerowany kod pełnił rolę podstawy, która następnie była ręcznie poprawiana albo podesłany kod stanowił podstawę, którą GenAI modyfikowało. W obu przypadkach poprawność kodu stworzonego przy użyciu tych narzędzi była analizowana i testowana za pomocą testów funkcjonalnych. 
 
-W pliku app.py z pomocą AI zaimplementowano:
-- Sprawdzanie czy autoryzacja do narzędzi GitHub i Notion przebiegła poprawnie.
-- Ikony w opisie stron.
-- Tworzenie i aktualizowanie pola "last_login"
-- Usuwanie konwersacji
-- Wyświetlanie poprzednich konwersacji
-- Załadowanie dostępnych repozytoriów
+Z wykorzystaniem narzędzi GenAI wygenerowano:
+  - Treść opisu strony
+  - Widok stanu agentów i możliwość ich ręcznego modyfikowania
+  - Widok logów działania programu oraz mechanizm zbierania informacji w nim wyświetlanych
+  - Widok czatu w którym użytkownik może wysyłać wiadomości
+  - Mechanizm wyświetlania użytkowników w panelu administratora oraz mechanizm sprawdzania, czy administrator nie próbuje usunąć lub zmienić rolę ostatniego administratora w systemie
+  - Skrypt odpowiedzialny za uruchomienie aplikacji wraz z lokalnym serwerem odpowiedzialnym za odbieranie informacji o zdarzeniach z GitHub
+  - Mechanizm przekształcania stanu grafu z obiektów Pydantic do formatu JSON oraz z JSON na obiekty Pydantic
+  - Zapis i odczyt konwersacji w bazie danych
+  - Zmiana stanu przetworzonego wydarzenia z GitHub na "przetworzone" w bazie danych
+  - Zwracanie nieprzetworzonych wydarzeń z GitHub z bazy danych
+  - Mechanizm zwracania zapisanego w bazie danych stanu użytkownika wykorzystanego podczas tworzenia tokenów autoryzacyjnych
+  - Możliwość tworzenie nowych konwersacji
+  - Konfiguracja lokalnego serwera do odbioru wydarzeń z GitHub 
 
-W pliku config.py wygenerowano i poprawiono treści promtów i przykłady rozmów
+Z wykorzystywaniem narzędzi GenAI poprawiono:
+  - Sprawdzanie, czy autoryzacja narzędzi GitHub i Notion przebiegła poprawnie
+  - Aktualizację informacji o ostatniej godzinie w której użytkownik zalogował się do systemu
+  - Możliwość usuwania i wyświetlania konwersacji
+  - Wyświetlanie poprzednich repozytoriów oraz plików na nim dostępnych
+  - Wykorzystanie biblioteki urllib do definiowania pól w zapytaniach HTTP podczas autoryzacji Notion i GitHub
+  - Usunięcie użytkownika z bazy danych
+  - Zapis tokenów autoryzacyjnych GitHub i Notion
+  - Zastąpienie aktualnego planu tym wybranym przez agenta w ramach narzędzia przywracającego poprzedni plan
+  - Filtrowanie zablokowanych plików w narzędziu do zwracania różnicy między dwoma commitami
+  - Synchronizacja zmian statusów zadań z obecnym planem
 
-W pliku github_oauth.py wygenerowano funkcję list_repositories i list_files.
-
-W plikach github_oauth.py i notion_oauth.py za pomocą AI wykorzystano funkcję urlencode i określono parametry w params. Ponadto w funkcjach exchange_code_for_token i exchange_notion_code zaimplementowano z AI zgłaszanie wyjątków.
-
-W pliku schemas.py AI weryfikowało poprawność językową opisów pól w obiektach Pydantic.
-
-W pliku storage.py za pomocą AI stworzono:
-- funkcję _dump
-- przekształcanie stanu grafu do JSON oraz grafu w JSON do obiektów Pydantic
-- zapis konwersacji w bazie danych oraz ładowanie z niej konwersacji do aplikacji webowej
-- Usunięcie konta użytkownika
-- Zmiana stanu wydarzenia GitHub na "przetworzone" 
-- Zwracanie nieprzetworzonych wydarzeń GitHub
-- Zapisywanie tokena autoryzacyjnego Notion i GitHub
-- Funckję pop_state
-
-W pliku tools.py AI pomagało w:
-- Załadowanie wybranego przez model LLM planu jako aktualnego w get_previous_plan
-- Filtrowanie zablokowanych plików w get_commit_diff
-- synchronizacja zmian z obecnym planem w modyfy_tasks_status
-
-W pliki ui_common.py AI wygenerowało:
-- klase Tee
-- Funkcje to_dict
-- Funkcje reset_conversation
-- Funkcje load_conversation
-- Funkcje describe_node
-- Uruchomienie grafu jako stream z klasą Tee
-- Sprawdzanie wydarzeń na GitHub
-
-W pliku webhook_server.py została wygenerowana funkcja github_webhook
+Wygenerowano przykładowe konwersacje przekazane modelom AI jako kontekst oraz zmodyfikowano treść napisanych wcześniej promtów systemowych.
